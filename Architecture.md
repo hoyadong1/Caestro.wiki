@@ -1,0 +1,63 @@
+# 아키텍처
+
+
+```
+ 차량                     앱 프로세스
+┌────────────┐   ┌───────────────────────────────────────────────────────────┐
+│ Car API    │──▶│ vehicle/CarSpeedReader ─┐                                 │
+│ (속도·페달) │   │ vehicle/CarPedalReader ─┤                                 │
+│            │   │                         ▼                                 │
+│ Pleos SDK  │──▶│ vehicle/PleosBandReader ──▶ audio/SoundModel ──▶ audio/SoundRenderer
+│ (제동·조향· │   │ vehicle/PleosDriveModeReader   (신호 → 음악 상태)   (악기 합성, PCM)
+│ 방향·와이퍼) │   │                         │                       │         │
+│            │   │                         │                       ▼         │
+│ UX 제한    │──▶│ vehicle/DriveRestrictionsReader       audio/SynthEngine ──▶ AudioTrack ──▶ 스피커
+└────────────┘   │                         │              (재생 스레드)                 │
+                 │                         ▼                                         │
+                 │               SoundtrackService (MediaBrowserService)             │
+                 │               재생·오디오 포커스·MediaSession·상태 브로드캐스트     │
+                 │                         │  STATUS 브로드캐스트                      │
+                 │                         ▼                                         │
+                 │               MainActivity ──▶ ui/MainScreen (Compose)            │
+                 │                                 ui/InstrumentStage (악기 무대)      │
+                 └───────────────────────────────────────────────────────────────────┘
+```
+
+### 계층별 역할
+
+| 계층 | 파일 | 역할 |
+|---|---|---|
+| 서비스 | `SoundtrackService.kt` | 앱의 중심. 차량 리더를 시작하고, 신호를 `SoundModel`에 넣고, `SynthEngine`으로 재생합니다. `MediaSession`으로 차량 미디어 버튼과 연결하고, 오디오 포커스를 잃으면 멈춥니다. 상태를 `STATUS` 브로드캐스트로 화면에 보냅니다. 정차 시연 시나리오도 여기서 켜고 끕니다. |
+| 화면 | `MainActivity.kt` | 서비스 상태를 받아 Compose 화면에 넘기고, 화면의 조작을 서비스 인텐트로 바꿉니다. 차량 속도 권한 요청도 담당합니다. |
+| | `ui/MainScreen.kt` | 헤더, 시나리오 버튼, 악기 무대, 속도·템포·레이어 지표, 시연 조작, 사운드스케이프 카드. 주행 중에는 선택과 조작을 잠급니다. |
+| | `ui/InstrumentStage.kt` | 활성 악기 수에 따라 1~6칸으로 나뉘는 악기 무대를 Canvas로 그립니다. 각 칸은 신호(가속·제동·조향·방향지시등)에 따라 모양이 바뀝니다. |
+| | `ui/SoundscapeGlyph.kt`, `ui/Theme.kt`, `ui/PlayerStatus.kt` | 사운드스케이프 아이콘, 색상, 서비스 상태 데이터와 화면 액션 인터페이스. |
+| 음악 | `audio/SoundModel.kt` | 차량 신호를 음악 제어값으로 바꿉니다. 값을 부드럽게 보간하고, 모르는 신호는 "모름"으로 유지합니다. 속도에 따른 악기 합류(18·38·58·82·105 km/h)와 이탈(12·31·50·73·94 km/h)을 결정합니다. |
+| | `audio/SoundRenderer.kt` | 다섯 사운드스케이프와 여섯 악기를 합성해 16비트 스테레오 PCM을 만듭니다. 마디 단위로 악기를 섞어 넣고 뺍니다. |
+| | `audio/SynthEngine.kt` | 재생 스레드에서 `SoundRenderer`를 돌려 `AudioTrack`에 씁니다. 디버그 빌드에서는 같은 PCM을 WAV로 저장할 수 있습니다(시연 영상 녹음용). |
+| | `audio/Soundscapes.kt` | Pulse·Night·Coast·Horizon·Circuit의 템포, 화성, 리듬 패턴, 색. |
+| 차량 | `vehicle/CarSpeedReader.kt` | Android `PERF_VEHICLE_SPEED`. 차량 서비스가 재시작되면 다시 연결합니다. |
+| | `vehicle/CarPedalReader.kt` | 가속 페달 값(지원 기기만). 없으면 "없음"으로 보고합니다. |
+| | `vehicle/PleosBandReader.kt` | Pleos SDK의 제동·조향각·방향지시등·와이퍼. 신호마다 독립적으로 실패해도 나머지는 동작합니다. |
+| | `vehicle/PleosDriveModeReader.kt` | Pleos 주행 모드. |
+| | `vehicle/DriveRestrictionsReader.kt` | 차량 UX 제한(주행 중 조작 제한) 상태. |
+
+### 설계 원칙
+
+- **파워트레인 중립:** 모든 차에 있는 신호만 핵심 악기에 씁니다. 엔진 RPM이나 배터리 흐름처럼 특정 차종에만 있는 신호는 쓰지 않습니다. ([제품 근거](Product-Rationale))
+- **모르는 값은 지어내지 않음:** 신호가 없으면 "모름"으로 두고 소리는 중립으로 돌아갑니다. 가속 페달이 없으면 속도 변화로 추정하고, 실제 값과 구분합니다.
+- **안전 우선:** 실내 미디어 재생만 합니다. 내비 안내·통화·경고음이 오면 양보합니다(오디오 포커스). 주행 중에는 화면 조작을 잠급니다.
+- **오프라인:** 네트워크와 음원 파일을 쓰지 않습니다. 차량 데이터를 저장하거나 보내지 않습니다.
+
+### 주요 서비스 액션
+
+화면과 녹화 스크립트는 `SoundtrackService`에 인텐트 액션으로 명령합니다.
+
+| 액션 | 의미 | 빌드 |
+|---|---|---|
+| `PLAY`, `PAUSE` | 재생·일시정지 | 모두 |
+| `PRESET` | 사운드스케이프 변경(주행 중에는 무시) | 모두 |
+| `SCENARIO_TOGGLE` | 정차 시연 시나리오(0→130→0 km/h) 시작·종료. Pleos 에뮬레이터에서만 동작 | 모두 |
+| `DEMO_SPEED`, `DEMO_BAND` | 차량 신호가 없을 때의 시연 조작 | 모두 |
+| `ARM_DEBUG_CAPTURE` | 다음 재생의 PCM을 `files/live-demo.wav`로 저장 | 디버그 전용 |
+| `DEBUG_*` | 베이스 솔로, 속도 고정 등 실험용 | 디버그 전용 |
