@@ -100,9 +100,11 @@ flowchart LR
 | | `ui/InstrumentStage.kt` | 활성 악기 수에 따라 1~6칸으로 나뉘는 악기 무대를 Canvas로 그립니다. 각 칸은 신호(가속·제동·조향·방향지시등)에 따라 모양이 바뀝니다. |
 | | `ui/SoundscapeGlyph.kt`, `ui/Theme.kt`, `ui/PlayerStatus.kt` | 사운드스케이프 아이콘, 색상, 서비스 상태 데이터와 화면 액션 인터페이스. |
 | 음악 | `audio/SoundModel.kt` | 차량 신호를 음악 제어값으로 바꿉니다. 값을 부드럽게 보간하고, 모르는 신호는 "모름"으로 유지합니다. 속도에 따른 악기 합류(18·38·58·82·105 km/h)와 이탈(12·31·50·73·94 km/h)을 결정합니다. |
-| | `audio/SoundRenderer.kt` | 다섯 사운드스케이프와 여섯 악기를 합성해 16비트 스테레오 PCM을 만듭니다. 마디 단위로 악기를 섞어 넣고 뺍니다. |
+| | `audio/SoundRenderer.kt` | 다섯 사운드스케이프(Pulse~Circuit)와 여섯 악기를 합성해 16비트 스테레오 PCM을 만듭니다. 마디 단위로 악기를 섞어 넣고 뺍니다. |
 | | `audio/SynthEngine.kt` | 재생 스레드에서 `SoundRenderer`를 돌려 `AudioTrack`에 씁니다. 디버그 빌드에서는 같은 PCM을 WAV로 저장할 수 있습니다(시연 영상 녹음용). |
-| | `audio/Soundscapes.kt` | Pulse·Night·Coast·Horizon·Circuit의 템포, 화성, 리듬 패턴, 색. |
+| | `audio/Soundscapes.kt` | Pulse·Night·Coast·Horizon·Circuit·Neon의 템포, 화성, 리듬 패턴, 색. |
+| | `audio/NeonEngine.kt` | Neon 전용 악기: 필터가 속도에 따라 열리는 톱니·사각파 신스, 부드러운 4박 킥, 은은한 사이드체인. Neon일 때 `SoundRenderer`가 이 엔진의 출력을 씀 |
+| | `audio/Dsp.kt` | 합성 도구: 앨리어싱 없는 톱니·사각파(PolyBLEP), 상태변수 필터, 노이즈. 이후 모드들도 공유 |
 | 차량 | `vehicle/CarSpeedReader.kt` | Android `PERF_VEHICLE_SPEED`. 차량 서비스가 재시작되면 다시 연결합니다. |
 | | `vehicle/CarPedalReader.kt` | 가속 페달 값(지원 기기만). 없으면 "없음"으로 보고합니다. |
 | | `vehicle/PleosBandReader.kt` | Pleos SDK의 제동·조향각·방향지시등·와이퍼. 신호마다 독립적으로 실패해도 나머지는 동작합니다. |

@@ -5,7 +5,7 @@
 - **무엇:** 차량의 주행 신호(속도·가속·제동·조향·방향지시등·와이퍼)가 여섯 악기를 연주하는 Android Automotive 음악 앱. 음원 파일 없이 실시간 합성합니다.
 - **어디서:** Pleos Connect(Android Automotive 기반) 차량과 에뮬레이터. 파워트레인과 관계없이 동작합니다.
 - **기술:** Kotlin, Jetpack Compose, Android Car API, Pleos Vehicle SDK 2.3.2, AudioTrack, MediaBrowserService/MediaSession.
-- **현재 버전:** 0.7.4 (versionCode 22)
+- **현재 버전:** 0.8.0 (versionCode 23)
 
 ## 사용
 
