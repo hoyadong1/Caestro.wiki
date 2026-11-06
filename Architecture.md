@@ -1,26 +1,93 @@
 # 아키텍처
 
 
+```mermaid
+flowchart LR
+    subgraph CAR["🚗 차량"]
+        direction TB
+        CARAPI["Android Car API<br/>속도 · 가속 페달"]
+        PLEOS["Pleos Vehicle SDK<br/>제동 · 조향 · 방향지시등<br/>와이퍼 · 주행 모드"]
+        UX["UX 제한<br/>주행 중 조작 제한"]
+    end
+
+    subgraph VEH["vehicle/"]
+        direction TB
+        SPD["CarSpeedReader"]
+        PED["CarPedalReader"]
+        BAND["PleosBandReader"]
+        MODE["PleosDriveModeReader"]
+        RES["DriveRestrictionsReader"]
+    end
+
+    subgraph AUD["audio/"]
+        direction TB
+        MODEL["SoundModel<br/>신호 → 음악 상태<br/>악기 합류 결정"]
+        REND["SoundRenderer<br/>5 사운드스케이프 × 6 악기<br/>PCM 합성"]
+        ENG["SynthEngine<br/>재생 스레드"]
+    end
+
+    SVC{{"SoundtrackService<br/>MediaBrowserService<br/>재생 · 오디오 포커스 · MediaSession"}}
+
+    subgraph UI["ui/ (Jetpack Compose)"]
+        direction TB
+        ACT["MainActivity"]
+        SCREEN["MainScreen"]
+        STAGE["InstrumentStage<br/>1~6칸 악기 무대"]
+    end
+
+    SPK(["🔊 스피커"])
+    BTN(["🎛️ 핸들 미디어 버튼"])
+
+    CARAPI --> SPD & PED
+    PLEOS --> BAND & MODE
+    UX --> RES
+    SPD & PED & BAND & MODE --> MODEL
+    RES --> SVC
+    SVC --> MODEL
+    MODEL --> REND --> ENG -->|AudioTrack| SPK
+    SVC --> ENG
+    BTN --> SVC
+    SVC -->|STATUS 브로드캐스트| ACT --> SCREEN --> STAGE
+    ACT -->|PLAY · PRESET · 시나리오| SVC
+
+    classDef car fill:#fff4e5,stroke:#f0a040,color:#222
+    classDef veh fill:#e8f4ff,stroke:#4a90d9,color:#222
+    classDef aud fill:#eafaf0,stroke:#3aa76d,color:#222
+    classDef ui fill:#f3ecff,stroke:#8a63d2,color:#222
+    classDef svc fill:#1f3b52,stroke:#66c9ff,color:#fff
+    class CARAPI,PLEOS,UX car
+    class SPD,PED,BAND,MODE,RES veh
+    class MODEL,REND,ENG aud
+    class ACT,SCREEN,STAGE ui
+    class SVC svc
+    style CAR fill:#fffaf2,stroke:#f0a040
+    style VEH fill:#f5faff,stroke:#4a90d9
+    style AUD fill:#f4fcf7,stroke:#3aa76d
+    style UI fill:#faf7ff,stroke:#8a63d2
 ```
- 차량                     앱 프로세스
-┌────────────┐   ┌───────────────────────────────────────────────────────────┐
-│ Car API    │──▶│ vehicle/CarSpeedReader ─┐                                 │
-│ (속도·페달) │   │ vehicle/CarPedalReader ─┤                                 │
-│            │   │                         ▼                                 │
-│ Pleos SDK  │──▶│ vehicle/PleosBandReader ──▶ audio/SoundModel ──▶ audio/SoundRenderer
-│ (제동·조향· │   │ vehicle/PleosDriveModeReader   (신호 → 음악 상태)   (악기 합성, PCM)
-│ 방향·와이퍼) │   │                         │                       │         │
-│            │   │                         │                       ▼         │
-│ UX 제한    │──▶│ vehicle/DriveRestrictionsReader       audio/SynthEngine ──▶ AudioTrack ──▶ 스피커
-└────────────┘   │                         │              (재생 스레드)                 │
-                 │                         ▼                                         │
-                 │               SoundtrackService (MediaBrowserService)             │
-                 │               재생·오디오 포커스·MediaSession·상태 브로드캐스트     │
-                 │                         │  STATUS 브로드캐스트                      │
-                 │                         ▼                                         │
-                 │               MainActivity ──▶ ui/MainScreen (Compose)            │
-                 │                                 ui/InstrumentStage (악기 무대)      │
-                 └───────────────────────────────────────────────────────────────────┘
+
+### 동작 흐름: 속도가 바뀌면
+
+```mermaid
+﻿sequenceDiagram
+    autonumber
+    participant Car as 🚗 차량 (Car API)
+    participant R as CarSpeedReader
+    participant S as SoundtrackService
+    participant M as SoundModel
+    participant E as SynthEngine / SoundRenderer
+    participant UI as MainScreen
+    Car->>R: PERF_VEHICLE_SPEED 60 km/h
+    R->>S: onSpeed(60)
+    S->>M: setSpeed(60)
+    loop 매 오디오 버퍼 (약 23 ms)
+        E->>M: tick() · 현재 상태 읽기
+        M-->>E: 속도 보간값, 활성 악기 (58 km/h 넘어 아르페지오 합류)
+        E->>E: 다음 마디 시작에서 1.15초 동안 섞어 넣기
+        Note over E: AudioTrack → 🔊 스피커
+    end
+    S-)UI: STATUS 브로드캐스트 (속도, 템포, 레이어 4/6)
+    UI->>UI: 악기 무대 4칸으로 분할
 ```
 
 ### 계층별 역할
