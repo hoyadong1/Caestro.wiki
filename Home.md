@@ -7,6 +7,12 @@
 - **기술:** Kotlin, Jetpack Compose, Android Car API, Pleos Vehicle SDK 2.3.2, AudioTrack, MediaBrowserService/MediaSession.
 - **현재 버전:** 0.7.1 (versionCode 19)
 
+## 사용
+
+- [[Features]]: 기능 전체 목록과 시연 영상
+- [[Running-on-Pleos]]: 기기 설치, 에뮬레이터에서 정차 시나리오·D단 실제 속도로 비교하기
+- [[Verification]]: 빌드·단위 테스트, 검증한 것과 남은 것
+
 ## 개발 문서
 
 - [[Architecture]]: 계층 구조, 파일별 역할, 설계 원칙, 서비스 액션

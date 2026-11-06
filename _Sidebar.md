@@ -1,5 +1,10 @@
 **[[Home]]**
 
+**사용**
+- [[Features]]
+- [[Running-on-Pleos]]
+- [[Verification]]
+
 **개발**
 - [[Architecture]]
 - [[Project-Structure]]
