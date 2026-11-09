@@ -102,6 +102,7 @@ flowchart LR
 | 음악 | `audio/SoundModel.kt` | 차량 신호를 음악 제어값으로 바꿉니다. 값을 부드럽게 보간하고, 모르는 신호는 "모름"으로 유지합니다. 속도에 따른 악기 합류(18·38·58·82·105 km/h)와 이탈(12·31·50·73·94 km/h)을 결정합니다. |
 | | `audio/SoundRenderer.kt` | Pulse의 여섯 악기(공용 악기)를 합성하고, Coast·Neon일 때는 각 전용 엔진의 출력을 받아 16비트 스테레오 PCM을 만듭니다. 마디 단위로 악기를 섞어 넣고 빼고, 핸들 현악과 좌우 기울기를 더합니다. |
 | | `audio/SynthEngine.kt` | 재생 스레드에서 `SoundRenderer`를 돌려 `AudioTrack`에 씁니다. 디버그 빌드에서는 같은 PCM을 WAV로 저장할 수 있습니다(시연 영상 녹음용). |
+| | `audio/DriveRecorder.kt` | 재생 중인 소리를 별도 스레드에서 AAC(.m4a)로 인코딩해 한 주행(재생~일시정지, 최대 30분)을 기록. "이번 드라이브 저장" 때 서비스가 MediaStore로 `Music/DriveSoundtrack`에 복사 |
 | | `audio/Soundscapes.kt` | Pulse·Coast·Neon의 템포, 화성, 리듬 패턴, 색. |
 | | `audio/CoastEngine.kt` | Coast 전용 악기: 속도에 따라 밝아지는 FM 전자 피아노, 부드러운 킥·사이드스틱·스윙 셰이커, 칼림바, 플루트, 유리 패드. C장조 90 BPM |
 | | `audio/NeonEngine.kt` | Neon 전용 악기: 필터가 속도에 따라 열리는 톱니·사각파 신스, 부드러운 4박 킥, 은은한 사이드체인. Neon일 때 `SoundRenderer`가 이 엔진의 출력을 씀 |
@@ -128,6 +129,7 @@ flowchart LR
 | `PLAY`, `PAUSE` | 재생·일시정지 | 모두 |
 | `PRESET` | 사운드스케이프 변경(주행 중에는 무시) | 모두 |
 | `SCENARIO_TOGGLE` | 정차 시연 시나리오(0→130→0 km/h) 시작·종료. Pleos 에뮬레이터에서만 동작 | 모두 |
+| `SAVE_DRIVE` | 지금까지 기록된 이번 주행 음악(재생이 멈췄으면 지난 주행)을 음악 폴더에 저장 | 모두 |
 | `DEMO_SPEED`, `DEMO_BAND` | 차량 신호가 없을 때의 시연 조작 | 모두 |
 | `ARM_DEBUG_CAPTURE` | 다음 재생의 PCM을 `files/live-demo.wav`로 저장 | 디버그 전용 |
 | `DEBUG_*` | 베이스 솔로, 속도 고정 등 실험용 | 디버그 전용 |
