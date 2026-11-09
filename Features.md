@@ -48,10 +48,10 @@ flowchart LR
 
 ## 기능 목록
 
-- Pulse(일렉트로), Night(퓨처 개러지), Coast(앰비언트 하우스), Horizon(시네마틱), Circuit(멜로딕 드라이브), Neon(차분한 나이트 일렉트로)의 여섯 사운드스케이프
+- 세 사운드스케이프: Pulse(일렉트로, 기본), Coast(밝고 느긋한 C장조 크루즈: 전자 피아노·칼림바·플루트), Neon(필터가 속도에 따라 열리는 차분한 나이트 일렉트로)
 - 베이스는 항상 유지하고 드럼 18, 화음 38, 아르페지오 58, 선율 82, 고역 질감 105 km/h에서 차례로 합류. 감속 시 각각 12·31·50·73·94 km/h에서 빠지고 마디 시작에서 전환해 1.15초 동안 소리를 섞음
 - 각 모드의 16단계 리듬 패턴, 4마디 화성 순환, 선율 변화와 스테레오 딜레이. 속도의 BPM 영향은 최대 6 BPM으로 제한
-- 속도는 Circuit에서 화성에 맞춘 베이스의 기본음·옥타브 비율과 리듬 층, 가속은 베이스와 추진 질감, 제동은 화음 감쇠, 조향각은 좌우 선율·연속 음높이, 좌·우 방향지시등은 서로 반대 방향의 2음 응답에 연결. [수치·조합·제약 상세 설명](https://github.com/hoyadong1/DriveSoundtrack/wiki/Driving-Score-Algorithm)
+- 속도는 베이스 음색과 리듬 층, 가속은 베이스와 추진 질감, 제동은 화음 감쇠, 조향각은 좌우 선율·연속 음높이, 좌·우 방향지시등은 서로 반대 방향의 2음 응답에 연결. [수치·조합·제약 상세 설명](https://github.com/hoyadong1/DriveSoundtrack/wiki/Driving-Score-Algorithm)
 - Android Automotive `PERF_VEHICLE_SPEED`, 선택적 `ACCELERATOR_PEDAL_COMPRESSION_PERCENTAGE`, Pleos Vehicle SDK Brake·SteeringWheel·TurnSignal·Wiper·DrivingMode 읽기 전용 입력
 - 가속 페달 속성이 없는 기기에서는 **속도 변화로 추정한 추진감**을 베이스에 사용하며 실제 페달값과 구분. 차량 속도 입력이 없으면 정차 중 속도·가속·제동·조향·방향지시등·와이퍼 시연 조작 제공
 - 정차 시 베이스 한 화면에서 시작해 활성 악기 수에 따라 2~6개 화면으로 부드럽게 분할되는 악기 무대
