@@ -7,14 +7,14 @@
 - Pleos Vehicle SDK 2.3.2는 [`settings.gradle`](https://github.com/hoyadong1/DriveSoundtrack/blob/master/settings.gradle)에 등록된 Pleos Maven 저장소에서 가져옵니다.
 
 ```powershell
-.\gradlew.bat :app:testDebugUnitTest   # 합성 엔진 JUnit 검사
+.\gradlew.bat :app:testDebugUnitTest   # 음악 엔진 JUnit 검사
 .\gradlew.bat :app:assembleDebug       # 디버그 APK
 .\gradlew.bat :app:assembleRelease     # 서명 APK (저장소에 없는 signing.properties와 서명키 필요)
 ```
 
-macOS/Linux에서는 `./gradlew`를 사용합니다. 단위 테스트는 기기 없이 합성 엔진을 검사합니다. `SoundModelCheckTest`는 신호별 상태와 값 범위를, `InstrumentAudioCheckTest`는 각 악기 입력이 실제 PCM 출력을 바꾸는지, `HarmonyCheckTest`는 세 모드의 화음과 1~6개 악기 합주, 긴 속도 시나리오를, `ClickFreeTest`는 저속에서 음이 바뀔 때 클릭이 없는지, `SteeringResponseTest`는 핸들 방향으로 소리가 기우는지 검사합니다.
+macOS/Linux에서는 `./gradlew`를 사용합니다. 단위 테스트는 기기 없이 합성 엔진을 검사합니다. `SoundModelCheckTest`는 신호별 상태와 값 범위를, `InstrumentAudioCheckTest`는 각 악기 입력이 실제 PCM 출력을 바꾸는지, `HarmonyCheckTest`는 세 모드의 화음과 1~6개 악기 합주, 긴 속도 시나리오를, `ClickFreeTest`는 저속에서 음이 바뀔 때 클릭이 없는지, `SteeringResponseTest`는 핸들 방향으로 소리가 기우는지, `PieceCheckTest`는 클래식 악보의 정합성, 모든 악기가 자기 단계에서 소리를 내는지와 음량, 앨범의 다음 곡 전환, 오리지널과의 음량 차이를 검사합니다. 실제 악기 테스트는 `src/main/assets/samples`를 직접 읽습니다.
 
-미리듣기: `PREVIEW_PRESET=<0 Pulse · 1 Coast · 2 Neon> PREVIEW_TAG=<이름> .\gradlew.bat :app:testDebugUnitTest --tests '*PreviewRoute*' --rerun` → `app/build/preview/route-<번호>-<이름>.wav` (구간마다 20초 이상 머무는 약 3분 47초 경로)
+미리듣기: `PREVIEW_PRESET=<0 Pulse · 1 Coast · 2 Neon · 3 캐논 · 4 전주곡 · 5 짐노페디 · 6 환희의 송가 · 7 산왕의 궁전> PREVIEW_TAG=<이름> .\gradlew.bat :app:testDebugUnitTest --tests '*PreviewRoute*' --rerun` → `app/build/preview/route-<번호>-<이름>.wav` (구간마다 20초 이상 머무는 약 3분 47초 경로)
 
 ## 실행
 
@@ -93,9 +93,13 @@ D단 주행, 정차 시연, 핸들 영상의 녹화·합성 명령은 [`demo/con
 
 ## 검증 범위와 한계
 
-0.9.0 디버그·릴리스 빌드와 단위 테스트, 릴리스 APK 서명 검증을 마쳤습니다. Pleos 에뮬레이터에서 Virtual Console의 D단 속도가 앱에 전달되고, 속도에 따라 악기가 더해지며, 주행 중에도 화면과 재생이 유지되는 것을 확인했습니다. 콘솔의 앞 와이퍼 켜기·끄기가 앱의 와이퍼 콜백으로 전달되는 것도 확인했습니다. 정차 시나리오 재생 중 실제 차량이 5 km/h 이상으로 움직이면 음악을 멈추지 않고 실제 속도로 이어받습니다. 실제 차량 센서 시험은 아닙니다. 청취자가 모든 속도에서 편곡을 선호하는지, 소리만으로 속도대를 알아맞히는지는 아직 평가하지 않았습니다.
+0.12.0은 디버그 빌드와 단위 테스트까지 마쳤고, 새 악단 탭의 에뮬레이터 확인과 릴리스 서명은 남아 있습니다. 0.9.0에서는 디버그·릴리스 빌드와 단위 테스트, 릴리스 APK 서명 검증을 마쳤습니다. Pleos 에뮬레이터에서 Virtual Console의 D단 속도가 앱에 전달되고, 속도에 따라 악기가 더해지며, 주행 중에도 화면과 재생이 유지되는 것을 확인했습니다. 콘솔의 앞 와이퍼 켜기·끄기가 앱의 와이퍼 콜백으로 전달되는 것도 확인했습니다. 정차 시나리오 재생 중 실제 차량이 5 km/h 이상으로 움직이면 음악을 멈추지 않고 실제 속도로 이어받습니다. 실제 차량 센서 시험은 아닙니다. 청취자가 모든 속도에서 편곡을 선호하는지, 소리만으로 속도대를 알아맞히는지는 아직 평가하지 않았습니다.
 
 Pleos v2.1 AVD에는 `android.car.permission.READ_CAR_PEDALS` 권한이 없어 **실제 가속 페달값은 검증되지 않았습니다**. 스피커 출력 오디오의 루프백 녹음, Pleos `DrivingMode` 변경, 실제 차량 주행, 차량 서비스 재연결도 아직 검증되지 않았습니다.
 
 - 모든 검증은 Pleos Connect v2.1 에뮬레이터 기준이며 실제 차량 주행은 아닙니다.
 - 주행 중 화면 표시가 실제 차량·스토어 심사에서 허용되는지는 Pleos 심사 결과에 따릅니다.
+
+## Windows 에뮬레이터의 소리
+
+Windows의 Android 에뮬레이터는 스피커로 내보내는 단계에서 원래 지직거릴 수 있습니다. 앱 출력 자체는 `ARM_DEBUG_CAPTURE`로 저장한 PCM과 `dumpsys media.audio_flinger`의 앱 트랙 언더런 0으로 확인합니다. 녹음 파일을 꺼낼 때는 `adb exec-out`을 쓰세요(`adb shell`은 바이너리를 깨뜨립니다). scrcpy의 오디오 전달은 Pleos(차량용) 에뮬레이터에서 소리를 받지 못하고 에뮬레이터를 종료시킨 적이 있어 쓰지 않습니다. 기어 P↔D 때 들리는 짧은 소리는 Pleos의 안전 알림음입니다.

@@ -22,7 +22,9 @@ flowchart LR
     subgraph AUD["audio/"]
         direction TB
         MODEL["SoundModel<br/>신호 → 음악 상태<br/>악기 합류 결정"]
-        REND["SoundRenderer<br/>5 사운드스케이프 × 6 악기<br/>PCM 합성"]
+        REND["SoundRenderer<br/>앨범 재생 · 6단계 믹스<br/>PCM 합성"]
+        PIECE["PieceEngine<br/>클래식 악보 × 나만의 악단"]
+        SAMP[("SampleBank<br/>실제 악기 158음")]
         ENG["SynthEngine<br/>재생 스레드"]
     end
 
@@ -32,7 +34,7 @@ flowchart LR
         direction TB
         ACT["MainActivity"]
         SCREEN["MainScreen"]
-        STAGE["InstrumentStage<br/>1~6칸 악기 무대"]
+        STAGE["InstrumentStage<br/>악기별 그림 · 1~6칸 무대"]
     end
 
     SPK(["🔊 스피커"])
@@ -45,10 +47,12 @@ flowchart LR
     RES --> SVC
     SVC --> MODEL
     MODEL --> REND --> ENG -->|AudioTrack| SPK
+    PIECE --> REND
+    SAMP --> PIECE
     SVC --> ENG
     BTN --> SVC
     SVC -->|STATUS 브로드캐스트| ACT --> SCREEN --> STAGE
-    ACT -->|PLAY · PRESET · 시나리오| SVC
+    ACT -->|PLAY · PRESET · 악기 · 시나리오| SVC
 
     classDef car fill:#fff4e5,stroke:#f0a040,color:#222
     classDef veh fill:#e8f4ff,stroke:#4a90d9,color:#222
@@ -57,7 +61,7 @@ flowchart LR
     classDef svc fill:#1f3b52,stroke:#66c9ff,color:#fff
     class CARAPI,PLEOS,UX car
     class SPD,PED,BAND,MODE,RES veh
-    class MODEL,REND,ENG aud
+    class MODEL,REND,ENG,PIECE,SAMP aud
     class ACT,SCREEN,STAGE ui
     class SVC svc
     style CAR fill:#fffaf2,stroke:#f0a040
@@ -87,23 +91,26 @@ flowchart LR
         Note over E: AudioTrack → 🔊 스피커
     end
     S-)UI: STATUS 브로드캐스트 (속도, 템포, 레이어 4/6)
-    UI->>UI: 악기 무대 4칸으로 분할
+    UI->>UI: 악기 무대 4칸, 속도 사다리 4번째 지점까지 점등
 ```
 
 ### 계층별 역할
 
 | 계층 | 파일 | 역할 |
 |---|---|---|
-| 서비스 | `SoundtrackService.kt` | 앱의 중심. 차량 리더를 시작하고, 신호를 `SoundModel`에 넣고, `SynthEngine`으로 재생합니다. `MediaSession`으로 차량 미디어 버튼과 연결하고, 오디오 포커스를 잃으면 멈춥니다. 상태를 `STATUS` 브로드캐스트로 화면에 보냅니다. 정차 시연 시나리오도 여기서 켜고 끕니다. |
+| 서비스 | `SoundtrackService.kt` | 앱의 중심. 차량 리더를 시작하고, 신호를 `SoundModel`에 넣고, `SynthEngine`으로 재생합니다. `MediaSession`으로 차량 미디어 버튼(재생·이전·다음)과 연결하고, 오디오 포커스를 잃으면 멈춥니다. 앨범·내 앨범·나만의 악단·곡별 편성을 저장하고(SharedPreferences) 각 곡에 적용합니다. 상태를 `STATUS` 브로드캐스트로 화면에 보냅니다. 정차 시연 시나리오도 여기서 켜고 끕니다. |
 | 화면 | `MainActivity.kt` | 서비스 상태를 받아 Compose 화면에 넘기고, 화면의 조작을 서비스 인텐트로 바꿉니다. 차량 속도 권한 요청도 담당합니다. |
-| | `ui/MainScreen.kt` | 헤더, 시나리오 버튼, 악기 무대, 속도·템포·레이어 지표, 시연 조작, 사운드스케이프 카드. 주행 중에는 선택과 조작을 잠급니다. |
-| | `ui/InstrumentStage.kt` | 활성 악기 수에 따라 1~6칸으로 나뉘는 악기 무대를 Canvas로 그립니다. 각 칸은 신호(가속·제동·조향·방향지시등)에 따라 모양이 바뀝니다. |
-| | `ui/SoundscapeGlyph.kt`, `ui/Theme.kt`, `ui/PlayerStatus.kt` | 사운드스케이프 아이콘, 색상, 서비스 상태 데이터와 화면 액션 인터페이스. |
+| | `ui/MainScreen.kt` | 왼쪽 메뉴와 세 탭. 지금 재생(제목, 악기 무대, 속도 사다리, 이전·재생·다음), 앨범(곡 목록, 내 앨범), 악단(단계 슬롯, 악기 카드, 빠른 편성, 단계 미리 듣기). 주행 중에는 지금 재생만 보이고 나머지를 잠급니다. |
+| | `ui/InstrumentStage.kt` | 활성 악기 수에 따라 1~6칸으로 나뉘는 악기 무대를 Canvas로 그립니다. 클래식 곡은 칸마다 고른 악기의 모양과 색(`InstrumentLooks`)으로, 오리지널 곡은 단계별 그림으로 그립니다. 악단 탭의 작은 악기 그림(`InstrumentLook`)도 같은 코드를 씁니다. |
+| | `ui/SoundscapeGlyph.kt`, `ui/Theme.kt`, `ui/PlayerStatus.kt` | 곡 아이콘, 색상, 서비스 상태 데이터와 화면 액션 인터페이스. |
 | 음악 | `audio/SoundModel.kt` | 차량 신호를 음악 제어값으로 바꿉니다. 값을 부드럽게 보간하고, 모르는 신호는 "모름"으로 유지합니다. 속도에 따른 악기 합류(18·38·58·82·105 km/h)와 이탈(12·31·50·73·94 km/h)을 결정합니다. |
-| | `audio/SoundRenderer.kt` | Pulse의 여섯 악기(공용 악기)를 합성하고, Coast·Neon일 때는 각 전용 엔진의 출력을 받아 16비트 스테레오 PCM을 만듭니다. 마디 단위로 악기를 섞어 넣고 빼고, 핸들 현악과 좌우 기울기를 더합니다. |
-| | `audio/SynthEngine.kt` | 재생 스레드에서 `SoundRenderer`를 돌려 `AudioTrack`에 씁니다. 디버그 빌드에서는 같은 PCM을 WAV로 저장할 수 있습니다(시연 영상 녹음용). |
-| | `audio/DriveRecorder.kt` | 재생 중인 소리를 별도 스레드에서 AAC(.m4a)로 인코딩해 한 주행(재생~일시정지, 최대 30분)을 기록. "이번 드라이브 저장" 때 서비스가 MediaStore로 `Music/DriveSoundtrack`에 복사 |
-| | `audio/Soundscapes.kt` | Pulse·Coast·Neon의 템포, 화성, 리듬 패턴, 색. |
+| | `audio/SoundRenderer.kt` | Pulse의 여섯 악기(공용 악기)를 합성하고, 다른 곡은 각 엔진(Coast·Neon·클래식)의 출력을 받아 16비트 스테레오 PCM을 만듭니다. 마디 단위로 단계를 섞어 넣고 빼고, 핸들 현악과 좌우 기울기를 더합니다. 앨범의 다음 곡으로 넘어가는 것과 단계 미리 듣기(audition)도 여기서 처리합니다. |
+| | `audio/SynthEngine.kt` | 오디오 우선순위 스레드에서 `SoundRenderer`를 돌려 `AudioTrack`(약 0.25초 버퍼)에 씁니다. 디버그 빌드에서는 같은 PCM을 WAV로 저장할 수 있습니다(시연 영상 녹음용). |
+| | `audio/Soundscapes.kt` | 여덟 곡의 템포·화성·색과 `Albums`(오리지널·클래식 드라이브·내 앨범). |
+| | `audio/Pieces.kt` | 클래식 다섯 곡의 악보(음표·화음 기호 텍스트)와 그 파서. 마디·화음·선율·베이스 조회, 곡별 추천 편성. |
+| | `audio/PieceEngine.kt` | 클래식 곡을 단계별 악기로 연주. 베이스·박자·화음·분산음·선율·고음(종/돌림노래/옥타브)을 악보에서 뽑아 각 단계 악기에 보내고, 악기 교체 시 이전 악기를 짧게 페이드. 작은 공간 잔향. |
+| | `audio/Instruments.kt` | 악기 목록(단계별 선택지, 음역, 음량 보정, 빠른 편성, 기본 악단)과 합성 악기(현, 리드, 플루트, 피아노, FM 전자 피아노, 칼림바, 신스 등)·리듬 세트. |
+| | `audio/Samples.kt` | 실제 악기 녹음: `SampleBank`(assets/samples 읽기), `SampleVoice`(가까운 녹음 음을 음높이에 맞춰 재생, 지속음 루프), `SampleKit`(오케스트라·라틴 타악기). |
 | | `audio/CoastEngine.kt` | Coast 전용 악기: 속도에 따라 밝아지는 FM 전자 피아노, 부드러운 킥·사이드스틱·스윙 셰이커, 칼림바, 플루트, 유리 패드. C장조 90 BPM |
 | | `audio/NeonEngine.kt` | Neon 전용 악기: 필터가 속도에 따라 열리는 톱니·사각파 신스, 부드러운 4박 킥, 은은한 사이드체인. Neon일 때 `SoundRenderer`가 이 엔진의 출력을 씀 |
 | | `audio/Dsp.kt` | 합성 도구: 앨리어싱 없는 톱니·사각파(PolyBLEP), 상태변수 필터, 노이즈. 이후 모드들도 공유 |
@@ -127,9 +134,12 @@ flowchart LR
 | 액션 | 의미 | 빌드 |
 |---|---|---|
 | `PLAY`, `PAUSE` | 재생·일시정지 | 모두 |
-| `PRESET` | 사운드스케이프 변경(주행 중에는 무시) | 모두 |
+| `PRESET` | 곡·앨범 변경(주행 중에는 무시) | 모두 |
+| `SKIP` | 앨범의 이전·다음 곡 | 모두 |
+| `INSTRUMENT`, `INSTRUMENT_SET`, `RESET_INSTRUMENTS` | 한 단계·여섯 단계(빠른 편성)의 악기 변경, 되돌리기. `band`가 참이면 나만의 악단, 아니면 재생 중인 곡만 | 모두 |
+| `AUDITION` | 악단 탭에서 고르는 단계를 정차 중에도 연주(-1이면 해제) | 모두 |
+| `MY_ALBUM_TOGGLE` | 곡을 내 앨범에 담기·빼기 | 모두 |
 | `SCENARIO_TOGGLE` | 정차 시연 시나리오(0→130→0 km/h) 시작·종료. Pleos 에뮬레이터에서만 동작 | 모두 |
-| `SAVE_DRIVE` | 지금까지 기록된 이번 주행 음악(재생이 멈췄으면 지난 주행)을 음악 폴더에 저장 | 모두 |
 | `DEMO_SPEED`, `DEMO_BAND` | 차량 신호가 없을 때의 시연 조작 | 모두 |
 | `ARM_DEBUG_CAPTURE` | 다음 재생의 PCM을 `files/live-demo.wav`로 저장 | 디버그 전용 |
 | `DEBUG_*` | 베이스 솔로, 속도 고정 등 실험용 | 디버그 전용 |
@@ -142,7 +152,9 @@ flowchart LR
 | `app/build.gradle` | 버전, Compose, Pleos SDK, 서명 설정 |
 | `app/src/main/AndroidManifest.xml` | 권한, `distractionOptimized`(주행 중 화면 표시) |
 | `app/src/main/kotlin/…/app/` | 앱 소스. 위 "계층별 역할" 참고 |
-| `app/src/test/kotlin/…/audio/` | JUnit 테스트 5종(화음·클릭·조향·신호·모델), 느린 경로 미리듣기 도구(`PreviewRouteTest`) |
+| `app/src/main/assets/samples/` | 실제 악기 녹음(VSCO 2 CE, CC0) 158음과 `bank.txt`, `CREDITS.txt` |
+| `app/src/test/kotlin/…/audio/` | JUnit 테스트 10개(화음·클릭·조향·신호·모델·악보·악기 음량·앨범), 느린 경로 미리듣기 도구(`PreviewRouteTest`) |
+| `tools/samples/` | 샘플 묶음을 만드는 스크립트(고르기·내려받기·다듬기) |
 | `apk/홍원택_DriveSoundtrack_release.apk` | 서명된 제출용 APK (공모전 이름 규칙) |
 | `docs/index.html` | GitHub Pages 쇼케이스 페이지 |
 | `docs/*.mp4`, `*.png` | 시연 영상 3개와 포스터. 페이지가 직접 참조하므로 위치를 바꾸지 않음 |
