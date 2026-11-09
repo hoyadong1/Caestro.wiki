@@ -10,11 +10,11 @@
 | 앨범 | 오리지널 · 클래식 드라이브 · 내 앨범. 곡을 누르면 재생, ＋로 내 앨범에 담기 |
 | 악단 | 왼쪽에 여섯 단계 슬롯, 오른쪽에 고른 단계의 악기 카드. "나만의 악단"과 "이 곡만"을 바꿔 가며 편성 |
 
-> 아래 0 · 45 · 130 km/h 스크린샷은 0.10 화면입니다. 0.12 화면으로 다시 찍을 예정입니다.
+> 아래는 Pleos 에뮬레이터에서 「캐논」을 D단 0 · 45 · 130 km/h로 재생한 0.12 화면입니다.
 
 | 0 km/h · 베이스 1개 | 45 km/h · 3개 | 130 km/h · 6개 |
 |---|---|---|
-| ![0 km/h에서 베이스 하나만 연주되는 앱 화면](https://raw.githubusercontent.com/hoyadong1/DriveSoundtrack/master/docs/wiki/app-0-kmh.png) | ![45 km/h에서 베이스·드럼·화음이 연주되는 앱 화면](https://raw.githubusercontent.com/hoyadong1/DriveSoundtrack/master/docs/wiki/app-45-kmh.png) | ![130 km/h에서 여섯 악기가 모두 연주되는 앱 화면](https://raw.githubusercontent.com/hoyadong1/DriveSoundtrack/master/docs/wiki/app-130-kmh.png) |
+| ![0 km/h에서 베이스 하나만 연주되는 앱 화면](https://raw.githubusercontent.com/hoyadong1/DriveSoundtrack/master/docs/wiki/app-0-kmh.png) | ![45 km/h에서 베이스·리듬·화음이 연주되는 앱 화면](https://raw.githubusercontent.com/hoyadong1/DriveSoundtrack/master/docs/wiki/app-45-kmh.png) | ![130 km/h에서 여섯 악기가 모두 연주되는 앱 화면](https://raw.githubusercontent.com/hoyadong1/DriveSoundtrack/master/docs/wiki/app-130-kmh.png) |
 
 ## 곡과 앨범
 
@@ -86,7 +86,7 @@ flowchart LR
     S3["🛑 제동"] -->|"잦아듦"| I2["🎹 화음"]
     S4["🎡 조향각"] -->|"좌우 기울기 · 커브 현악"| I3["🎻 커브 현악"]
     S5["↔️ 방향지시등"] -->|"좌·우 반대 방향 2음"| I4["🔔 응답음"]
-    S6["🌧️ 와이퍼"] -->|"리듬 질감"| I5["🥁 드럼"]
+    S6["🌧️ 와이퍼"] -->|"리듬 질감"| I5["🥁 리듬"]
     I0(("🎶 여섯 악기 편곡"))
     I1 & I2 & I3 & I4 & I5 --> I0
     classDef sig fill:#fff4e5,stroke:#f0a040,color:#222

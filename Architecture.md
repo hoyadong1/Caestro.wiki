@@ -158,7 +158,7 @@ flowchart LR
 | `tools/samples/` | 샘플 묶음을 만드는 스크립트(고르기·내려받기·다듬기) |
 | `apk/홍원택_DriveSoundtrack_release.apk` | 서명된 제출용 APK (공모전 이름 규칙) |
 | `docs/index.html` | GitHub Pages 쇼케이스 페이지 |
-| `docs/*.mp4`, `*.png` | 시연 영상 3개와 포스터. 페이지가 직접 참조하므로 위치를 바꾸지 않음 |
+| `docs/*.mp4`, `*.png` | 시연 영상 4개(받기, D단 콘솔 주행, 정차 시연, 핸들)와 포스터. 페이지가 직접 참조하므로 위치를 바꾸지 않음 |
 | `docs/readme-thumbnail.png` | README 맨 위 썸네일 |
 | `docs/wiki/` | 위키에 쓰는 현재 앱 스크린샷 |
 | `demo/start-interactive.ps1` | Pleos 에뮬레이터 실행 + 최신 APK 설치 |
