@@ -143,7 +143,7 @@ flowchart LR
 | `app/src/test/kotlin/…/audio/` | JUnit 테스트 5종(화음·클릭·조향·신호·모델), 느린 경로 미리듣기 도구(`PreviewRouteTest`) |
 | `apk/홍원택_DriveSoundtrack_release.apk` | 서명된 제출용 APK (공모전 이름 규칙) |
 | `docs/index.html` | GitHub Pages 쇼케이스 페이지 |
-| `docs/*.mp4`, `*.mp3`, `*.png` | 시연 영상·음원·포스터. 페이지가 직접 참조하므로 위치를 바꾸지 않음 |
+| `docs/*.mp4`, `*.png` | 시연 영상 3개와 포스터. 페이지가 직접 참조하므로 위치를 바꾸지 않음 |
 | `docs/readme-thumbnail.png` | README 맨 위 썸네일 |
 | `docs/wiki/` | 위키에 쓰는 현재 앱 스크린샷 |
 | `demo/start-interactive.ps1` | Pleos 에뮬레이터 실행 + 최신 APK 설치 |
