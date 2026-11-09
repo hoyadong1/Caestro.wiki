@@ -131,3 +131,25 @@ flowchart LR
 | `DEMO_SPEED`, `DEMO_BAND` | 차량 신호가 없을 때의 시연 조작 | 모두 |
 | `ARM_DEBUG_CAPTURE` | 다음 재생의 PCM을 `files/live-demo.wav`로 저장 | 디버그 전용 |
 | `DEBUG_*` | 베이스 솔로, 속도 고정 등 실험용 | 디버그 전용 |
+
+### 저장소 구조
+
+| 경로 | 설명 |
+|---|---|
+| `README.md` | 앱 소개, 실행 방법, 테스트 환경, 위키 링크 (공모전 GitHub 요건) |
+| `app/build.gradle` | 버전, Compose, Pleos SDK, 서명 설정 |
+| `app/src/main/AndroidManifest.xml` | 권한, `distractionOptimized`(주행 중 화면 표시) |
+| `app/src/main/kotlin/…/app/` | 앱 소스. 위 "계층별 역할" 참고 |
+| `app/src/test/kotlin/…/audio/` | JUnit 테스트 5종(화음·클릭·조향·신호·모델), 느린 경로 미리듣기 도구(`PreviewRouteTest`) |
+| `apk/홍원택_DriveSoundtrack_release.apk` | 서명된 제출용 APK (공모전 이름 규칙) |
+| `docs/index.html` | GitHub Pages 쇼케이스 페이지 |
+| `docs/*.mp4`, `*.mp3`, `*.png` | 시연 영상·음원·포스터. 페이지가 직접 참조하므로 위치를 바꾸지 않음 |
+| `docs/readme-thumbnail.png` | README 맨 위 썸네일 |
+| `docs/wiki/` | 위키에 쓰는 현재 앱 스크린샷 |
+| `demo/start-interactive.ps1` | Pleos 에뮬레이터 실행 + 최신 APK 설치 |
+| `demo/start-live-drive.ps1` | 일반 재생 시작 (콘솔로 실제 속도 시험) |
+| `demo/stop-interactive.ps1` | 정리 후 에뮬레이터 종료 |
+| `demo/console-drive/` | D단 콘솔 주행 녹화 도구 |
+| `demo/archive/` | 0.4~0.6 시절 녹화·분석 스크립트 (참고용) |
+| `build.gradle`, `settings.gradle`, `gradle/`, `gradlew*` | Gradle 설정 (Pleos Maven 저장소 포함) |
+| (저장소에 없음) `local.properties`, `signing.properties`, `release/` | SDK 경로와 서명키. 개인 보관 |
