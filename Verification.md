@@ -11,7 +11,7 @@
 .\gradlew.bat :app:testDebugUnitTest
 ```
 
-macOS/Linux에서는 `./gradlew`를 사용합니다. 단위 테스트는 기기 없이 합성 엔진을 검사합니다. `SoundModelCheckTest`는 신호별 상태와 값 범위를, `InstrumentAudioCheckTest`는 각 악기 입력이 실제 PCM 출력을 바꾸는지, `HarmonyCheckTest`는 다섯 모드의 화음과 1~6개 악기 합주, 긴 속도 시나리오를, `BassSpeedCheckTest`는 속도별 베이스 음색을 검사합니다.
+macOS/Linux에서는 `./gradlew`를 사용합니다. 단위 테스트는 기기 없이 합성 엔진을 검사합니다. `SoundModelCheckTest`는 신호별 상태와 값 범위를, `InstrumentAudioCheckTest`는 각 악기 입력이 실제 PCM 출력을 바꾸는지, `HarmonyCheckTest`는 세 모드의 화음과 1~6개 악기 합주, 긴 속도 시나리오를, `ClickFreeTest`는 저속에서 음이 바뀔 때 클릭이 없는지, `SteeringResponseTest`는 핸들 방향으로 소리가 기우는지 검사합니다.
 
 제출용 release APK를 다시 빌드하려면 저장소에 포함되지 않은 `signing.properties`와 서명키가 필요합니다. 제공된 APK는 서명 검증을 마쳤으며 서명키·비밀번호는 저장소에 없습니다.
 
