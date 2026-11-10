@@ -2,7 +2,7 @@
 
 **Car + Maestro, 내 차가 곧 지휘자.** 차의 주행 신호(속도·가속·제동·핸들·방향지시등·와이퍼)가 오케스트라를 지휘하는 Android Automotive 음악 앱입니다. 클래식 명곡 5곡과 오리지널 곡 3곡을 실제 악기 녹음과 신시사이저로 실시간 연주하고, 단계마다 악기를 골라 **나만의 악단**을 꾸릴 수 있습니다. 웹에서 만든 악보·악기는 클라우드에서 내려받아 씁니다. 파워트레인과 관계없이 동작합니다. 현재 버전 **0.12.0**.
 
-[README](https://github.com/hoyadong1/DriveSoundtrack) · [쇼케이스와 시연 영상](https://hoyadong1.github.io/DriveSoundtrack/) · [APK](https://github.com/hoyadong1/DriveSoundtrack/tree/master/apk)
+[README](https://github.com/hoyadong1/Caestro) · [쇼케이스와 시연 영상](https://hoyadong1.github.io/Caestro/) · [APK](https://github.com/hoyadong1/Caestro/tree/master/apk)
 
 | 페이지 | 내용 |
 |---|---|

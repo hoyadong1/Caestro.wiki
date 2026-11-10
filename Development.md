@@ -4,7 +4,7 @@
 
 - Android Studio, Android SDK API 37의 `android.car.jar`, JDK 17 이상이 필요합니다. 최소 실행 API는 28입니다.
 - `local.properties`에 `sdk.dir`을 지정하거나 `ANDROID_SDK_ROOT`를 설정합니다.
-- Pleos Vehicle SDK 2.3.2는 [`settings.gradle`](https://github.com/hoyadong1/DriveSoundtrack/blob/master/settings.gradle)에 등록된 Pleos Maven 저장소에서 가져옵니다.
+- Pleos Vehicle SDK 2.3.2는 [`settings.gradle`](https://github.com/hoyadong1/Caestro/blob/master/settings.gradle)에 등록된 Pleos Maven 저장소에서 가져옵니다.
 
 ```powershell
 .\gradlew.bat :app:testDebugUnitTest   # 음악 엔진 JUnit 검사
@@ -19,7 +19,7 @@ macOS/Linux에서는 `./gradlew`를 사용합니다. 단위 테스트는 기기 
 ## 실행
 
 ### 기기
-1. [`apk/홍원택_DriveSoundtrack_release.apk`](https://github.com/hoyadong1/DriveSoundtrack/blob/master/apk/홍원택_DriveSoundtrack_release.apk)를 Pleos Connect 또는 호환 Android Automotive 기기에 설치합니다.
+1. [`apk/홍원택_Caestro_release.apk`](https://github.com/hoyadong1/Caestro/blob/master/apk/홍원택_Caestro_release.apk)를 Pleos Connect 또는 호환 Android Automotive 기기에 설치합니다.
 2. 실제 차량에서는 앱을 열어 프리셋을 고르고 차량 미디어 제어로 재생합니다. 차량 속도 권한 요청이 보이면 허용해야 실제 속도 신호를 읽을 수 있습니다. 가속 페달 권한은 지원하는 시스템에서만 요청합니다. 앱 내부의 시나리오 버튼은 Pleos 개발용 에뮬레이터에서만 나타납니다.
 3. 차량 속도 연결이 불가능한 환경에서는 **시연 속도·가속 페달** 슬라이더와 세 가지 신호 버튼을 사용합니다. 차량 신호가 연결되면 시연 조작은 숨겨집니다.
 
@@ -89,7 +89,7 @@ flowchart TB
     CMP --> OUT(["🎬 1920×608 · 30fps MP4"])
 ```
 
-D단 주행, 정차 시연, 핸들 영상의 녹화·합성 명령은 [`demo/console-drive/README.md`](https://github.com/hoyadong1/DriveSoundtrack/blob/master/demo/console-drive/README.md)에 있습니다. 영상은 H.264 Main, B프레임 없음, AAC 48 kHz로 만듭니다(Windows 기본 플레이어 호환).
+D단 주행, 정차 시연, 핸들 영상의 녹화·합성 명령은 [`demo/console-drive/README.md`](https://github.com/hoyadong1/Caestro/blob/master/demo/console-drive/README.md)에 있습니다. 영상은 H.264 Main, B프레임 없음, AAC 48 kHz로 만듭니다(Windows 기본 플레이어 호환).
 
 ## 검증 범위와 한계
 

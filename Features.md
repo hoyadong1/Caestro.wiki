@@ -14,7 +14,7 @@
 
 | 0 km/h · 베이스 1개 | 45 km/h · 3개 | 130 km/h · 6개 |
 |---|---|---|
-| ![0 km/h에서 베이스 하나만 연주되는 앱 화면](https://raw.githubusercontent.com/hoyadong1/DriveSoundtrack/master/docs/wiki/app-0-kmh.png) | ![45 km/h에서 베이스·리듬·화음이 연주되는 앱 화면](https://raw.githubusercontent.com/hoyadong1/DriveSoundtrack/master/docs/wiki/app-45-kmh.png) | ![130 km/h에서 여섯 악기가 모두 연주되는 앱 화면](https://raw.githubusercontent.com/hoyadong1/DriveSoundtrack/master/docs/wiki/app-130-kmh.png) |
+| ![0 km/h에서 베이스 하나만 연주되는 앱 화면](https://raw.githubusercontent.com/hoyadong1/Caestro/master/docs/wiki/app-0-kmh.png) | ![45 km/h에서 베이스·리듬·화음이 연주되는 앱 화면](https://raw.githubusercontent.com/hoyadong1/Caestro/master/docs/wiki/app-45-kmh.png) | ![130 km/h에서 여섯 악기가 모두 연주되는 앱 화면](https://raw.githubusercontent.com/hoyadong1/Caestro/master/docs/wiki/app-130-kmh.png) |
 
 ## 곡과 앨범
 

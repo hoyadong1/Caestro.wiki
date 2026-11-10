@@ -156,7 +156,7 @@ flowchart LR
 | `app/src/main/assets/samples/` | 실제 악기 녹음(VSCO 2 CE, CC0) 158음과 `bank.txt`, `CREDITS.txt` |
 | `app/src/test/kotlin/…/audio/` | JUnit 테스트 10개(화음·클릭·조향·신호·모델·악보·악기 음량·앨범), 느린 경로 미리듣기 도구(`PreviewRouteTest`) |
 | `tools/samples/` | 샘플 묶음을 만드는 스크립트(고르기·내려받기·다듬기) |
-| `apk/홍원택_DriveSoundtrack_release.apk` | 서명된 제출용 APK (공모전 이름 규칙) |
+| `apk/홍원택_Caestro_release.apk` | 서명된 제출용 APK (공모전 이름 규칙) |
 | `docs/index.html` | GitHub Pages 쇼케이스 페이지 |
 | `docs/*.mp4`, `*.png` | 시연 영상 4개(정차 시연, D단 콘솔 주행, 핸들, 클라우드)와 포스터. 페이지가 직접 참조하므로 위치를 바꾸지 않음 |
 | `docs/readme-thumbnail.png` | README 맨 위 썸네일 |
