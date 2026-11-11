@@ -154,10 +154,14 @@ flowchart LR
 | `app/src/main/AndroidManifest.xml` | 권한, `distractionOptimized`(주행 중 화면 표시) |
 | `app/src/main/kotlin/…/app/` | 앱 소스. 위 "계층별 역할" 참고 |
 | `app/src/main/assets/samples/` | 실제 악기 녹음(VSCO 2 CE, CC0) 158음과 `bank.txt`, `CREDITS.txt` |
-| `app/src/test/kotlin/…/audio/` | JUnit 테스트 10개(화음·클릭·조향·신호·모델·악보·악기 음량·앨범), 느린 경로 미리듣기 도구(`PreviewRouteTest`) |
+| `app/src/test/kotlin/…/` | JUnit 테스트(화음·클릭·조향·신호·모델·악보·악기 음량·앨범·악기 구별·서비스 교체·합주·작은 스피커·클라우드·화면), 미리듣기·스튜디오 녹음 도구(`PreviewRouteTest`, `BandPreviewExport`, `StudioBankExport`) |
 | `tools/samples/` | 샘플 묶음을 만드는 스크립트(고르기·내려받기·다듬기) |
 | `apk/홍원택_Caestro_release.apk` | 서명된 제출용 APK (공모전 이름 규칙) |
 | `docs/index.html` | GitHub Pages 쇼케이스 페이지 |
+| `docs/studio/` | 웹 [카에스트로 스튜디오](https://hoyadong1.github.io/Caestro/studio/): 자동 작곡·악보 편집(`core.js`), 화면과 플랫폼 연결(`app.js`), 앱 소리로 녹음한 기본 악기(`bank/`), 서버 주소(`config.js`) |
+| `docs/cloud/` | 서버 없이 쓰던 예시 클라우드(라르고·트롬본·핸드팬). 플랫폼의 예시 작품도 이 파일을 가리킴 |
+| `tools/platform/` | 스튜디오 플랫폼 서버(Supabase) 설정 `schema.sql`과 안내 |
+| `tools/cloud/`, `tools/studio/` | 클라우드 팩 형식·예시 생성, 스튜디오 검사(`check.mjs`)와 기본 악기 녹음 압축(`bank.py`) |
 | `docs/*.mp4`, `*.png` | 시연 영상 4개(정차 시연, D단 콘솔 주행, 핸들, 클라우드)와 포스터. 페이지가 직접 참조하므로 위치를 바꾸지 않음 |
 | `docs/readme-thumbnail.png` | README 맨 위 썸네일 |
 | `docs/wiki/` | 위키에 쓰는 현재 앱 스크린샷 |
