@@ -104,7 +104,7 @@ flowchart LR
 | | `ui/InstrumentStage.kt` | 활성 악기 수에 따라 1~6칸으로 나뉘는 악기 무대를 Canvas로 그립니다. 클래식 곡은 칸마다 고른 악기의 모양과 색(`InstrumentLooks`)으로, 오리지널 곡은 단계별 그림으로 그립니다. 악단 탭의 작은 악기 그림(`InstrumentLook`)도 같은 코드를 씁니다. |
 | | `ui/SoundscapeGlyph.kt`, `ui/Theme.kt`, `ui/PlayerStatus.kt` | 곡 아이콘, 색상, 서비스 상태 데이터와 화면 액션 인터페이스. |
 | 음악 | `audio/SoundModel.kt` | 차량 신호를 음악 제어값으로 바꿉니다. 값을 부드럽게 보간하고, 모르는 신호는 "모름"으로 유지합니다. 화면에 보이는 속도로 악기 합류(18·38·58·82·105 km/h)와 이탈(15·35·55·79·102 km/h)을 결정합니다. |
-| 클라우드 | `library/CloudLibrary.kt` | 웹 제작 플랫폼에서 만든 악보·악기를 클라우드 목록에서 정차 중에 내려받아 앨범의 ‘클라우드 곡’과 악단에 더합니다. 차에서는 만들거나 올리지 않습니다. 팩 형식은 저장소의 `tools/cloud/README.md`. |
+| 클라우드 | `library/CloudLibrary.kt` | 스튜디오 플랫폼(Supabase)의 승인된 목록(`car_catalog`)과 파일 저장소에서 정차 중에 내려받아 앨범의 ‘클라우드 곡’과 악단에 더합니다. 빌드에 플랫폼 주소가 없으면 GitHub Pages의 예시 클라우드를 씁니다(`Source`). 차에서는 만들거나 올리지 않고, 재생할 수 없는 팩은 설치하지 않습니다. 팩 형식은 `tools/cloud/README.md`, 서버 설정은 `tools/platform/README.md`. |
 | | `audio/SoundRenderer.kt` | Pulse의 여섯 악기(공용 악기)를 합성하고, 다른 곡은 각 엔진(Coast·Neon·클래식)의 출력을 받아 16비트 스테레오 PCM을 만듭니다. 마디 단위로 단계를 섞어 넣고 빼고, 핸들 현악과 좌우 기울기를 더합니다. 앨범의 다음 곡으로 넘어가는 것과 단계 미리 듣기(audition)도 여기서 처리합니다. |
 | | `audio/SynthEngine.kt` | 오디오 우선순위 스레드에서 `SoundRenderer`를 돌려 `AudioTrack`(약 0.25초 버퍼)에 씁니다. 디버그 빌드에서는 같은 PCM을 WAV로 저장할 수 있습니다(시연 영상 녹음용). |
 | | `audio/Soundscapes.kt` | 여덟 곡의 템포·화성·색과 `Albums`(오리지널·클래식 드라이브·내 앨범). |
